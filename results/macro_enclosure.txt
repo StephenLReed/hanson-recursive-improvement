@@ -1,0 +1,29 @@
+Scenario                      Index      YoY     CAGR        Q        D      P      E       S      Q4
+Baseline                      1.219    2.00%    2.00%     1.00     1.00   1.00   1.00    1.00    1.23
+Exogenous AI progress        11.574   36.78%   27.75%     7.45    58.89   8.55   2.38   51.64   12.95
+Early / tight                 2.368   10.16%    9.00%  5528.28     5.16   1.55   1.20    2.00    2.45
+Early / staged                5.191   17.16%   17.90%  5528.28    28.33   2.77   1.54    5.16    5.50
+Early / expedition           20.821   36.17%   35.47%  5528.28   352.55  12.95   3.75   51.64   23.24
+Delayed / expedition          8.449   41.49%   23.79%   204.75    47.55   5.26   2.28   13.87    9.55
+Late / expedition             3.011   49.01%   11.65%     7.58     6.41   2.14   1.39    3.72    3.46
+Early / more feedback        22.373   36.22%   36.45% 10634.57   375.92  13.86   4.06   51.64   24.98
+Early / hard complement      11.590   26.50%   27.76%  5528.28   352.55  12.95   3.75   51.64   12.61
+Early / geometric aggregate  42.198   56.33%   45.39%  5528.28   352.55  12.95   3.75   51.64   49.51
+Early / tighter demand        5.883   22.40%   19.39%  5528.28   352.55  12.95   3.75    5.16    6.34
+Early / saturated feedback   23.200   36.34%   36.95% 15813.88   381.43  14.25   4.29   51.64   25.91
+Early / digital led          53.847   58.10%   48.98%  5528.28   352.55  12.95   3.75   51.64   63.42
+  Digital share of the 2026–2036 output gain: 96.12%
+Refined digital growth witness 50.499   90.36%   48.02%    11.58   117.96   9.06   2.54   51.64   63.42
+  Digital share of the 2026–2036 output gain: 91.32%
+Digital led / slower digital 19.107   43.25%   34.31%  5528.28    28.33  12.95   3.75   51.64   21.76
+  Digital share of the 2026–2036 output gain: 64.56%
+Digital led / slower physical 53.847   58.10%   48.98%  5528.28   352.55   2.77   1.54   51.64   63.42
+  Digital share of the 2026–2036 output gain: 99.84%
+Digital led / tighter demand  5.883   22.40%   19.39%  5528.28   352.55  12.95   3.75    5.16    6.34
+  Digital share of the 2026–2036 output gain: 106.31%
+Expedition level envelope    24.202   36.24%   37.53%  5528.28   407.67  14.89   4.44   51.64   27.02
+Finite grid: 720 paths
+Max annual level: (2028, (1.95, 1.35, 1.18, 1.55), 0.18, 1), level 53.846668, growth 58.1000%
+Max annual growth: (2033, (1.95, 1.35, 1.18, 1.55), 0.18, 1), level 5.389297, growth 75.3062%
+Local additive sweep: beta 0.01809767, level 50.498848, growth 90.3553%
+Numerical continuous enclosure: [90.355290%, 90.405290%] with 9484 midpoint splits
