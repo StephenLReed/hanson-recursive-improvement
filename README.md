@@ -2,6 +2,8 @@
 
 Reproducibility artifact for an AI-assisted preprint on the Hanson + Recursive Improvement (H+RI) model. The model separates research capability, qualified deployment capacity, final spending, and realized output. All experiment inputs are synthetic or illustrative. The outputs are conditional stress tests of an accounting and capacity model.
 
+Read the [full paper (PDF)](hanson-recursive-improvement.pdf).
+
 ## Reproduce
 
 Requires Python 3.10 or later and the standard library. The commands use no network, credentials, proprietary data or LLM endpoint.
