@@ -30,17 +30,21 @@ def ces(values, rho=RHO, weights=WEIGHTS):
 
 
 def replay(start=2028, bounds=FAST, feedback=0.65, rho=RHO, use_bounds=False,
-           weights=WEIGHTS, annual_path=None):
-    """Quarter-end states. Annual factors are interpreted as smooth quarterly caps."""
+           weights=WEIGHTS, annual_path=None, annual_sector_path=None):
+    """Replay quarterly caps, optionally recording annual totals and additive contributions."""
+    if annual_sector_path is not None:
+        if rho != 1:
+            raise ValueError("Annual sector contributions require additive aggregation (rho=1)")
+        annual_sector_path[2026] = tuple(weights)
     log_q = 0.0
     research = 0.0
     delivered = [1.0, 1.0, 1.0]
     spending = 1.0
     annual = {2026: 1.0}
     quarter_end = 1.0
-    final_sector_flows = [0.0, 0.0, 0.0]
     for year in range(2027, 2037):
         quarterly = []
+        sector_flows = [0.0, 0.0, 0.0]
         for quarter in range(4):
             prior_q = log_q
             if year >= start:
@@ -61,16 +65,18 @@ def replay(start=2028, bounds=FAST, feedback=0.65, rho=RHO, use_bounds=False,
             potential = ces(delivered, rho, weights)
             utilization = min(1, spending / potential)
             quarter_end = baseline * potential * utilization
-            if year == 2036 and rho == 1:
+            if rho == 1 and (year == 2036 or annual_sector_path is not None):
                 for index, (weight, capacity) in enumerate(zip(weights, delivered)):
-                    final_sector_flows[index] += baseline * utilization * weight * capacity / 4
+                    sector_flows[index] += baseline * utilization * weight * capacity / 4
             quarterly.append(quarter_end)
         annual[year] = sum(quarterly) / 4
+        if annual_sector_path is not None:
+            annual_sector_path[year] = tuple(sector_flows)
     if annual_path is not None:
         annual_path.update(annual)
     final = annual[2036]
     return (final, annual[2036] / annual[2035] - 1, final ** 0.1 - 1,
-            math.exp(log_q), *delivered, spending, quarter_end, tuple(final_sector_flows))
+            math.exp(log_q), *delivered, spending, quarter_end, tuple(sector_flows))
 
 
 def verify():
@@ -87,8 +93,12 @@ def verify():
     ) for duration in quarters) / (4 * NORMALIZER)
     assert math.isclose(upper[0], direct)
     assert math.isclose(replay(feedback=FEEDBACK_SATURATION)[0], replay(feedback=100)[0])
-    digital_case = replay(rho=1)
-    assert math.isclose(sum(digital_case[-1]), digital_case[0])
+    totals = {}
+    sectors = {}
+    digital_case = replay(rho=1, annual_path=totals, annual_sector_path=sectors)
+    assert sectors[2026] == WEIGHTS
+    assert sectors[2036] == digital_case[-1]
+    assert all(math.isclose(sum(sectors[year]), total) for year, total in totals.items())
     assert math.isclose(replay(start=2037)[0], BASELINE ** 10)
     assert upper[1] < BASELINE * max(FAST) - 1
     assert math.isclose(replay(rho=1, feedback=0.01809768)[1], 0.90355293, abs_tol=1e-7)

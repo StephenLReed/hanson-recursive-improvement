@@ -169,7 +169,7 @@ def digital_weight_threshold():
     }]
 
 
-def growth_paths():
+def growth_paths(digital_level_sectors=None):
     scenarios = (
         ("background", dict(start=2037)),
         ("complementary_expedition", {}),
@@ -180,7 +180,8 @@ def growth_paths():
     rows = []
     for label, parameters in scenarios:
         path = {}
-        replay(**parameters, annual_path=path)
+        sector_path = digital_level_sectors if label == "digital_level_max" else None
+        replay(**parameters, annual_path=path, annual_sector_path=sector_path)
         rows.extend({"scenario": label, "year": year, "annual_output_index": index}
                     for year, index in path.items())
     return rows
@@ -198,9 +199,24 @@ def main():
     parser.add_argument("--output", type=Path, default=Path("results"))
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
+    digital_level_sectors = {}
+    annual_paths = growth_paths(digital_level_sectors)
+    digital_level_output = []
+    for row in annual_paths:
+        if row["scenario"] == "digital_level_max":
+            year = row["year"]
+            digital, physical, essential = digital_level_sectors[year]
+            digital_level_output.append({
+                "year": year,
+                "annual_output_index": row["annual_output_index"],
+                "digital_intensive_contribution": digital,
+                "physical_production_delivery_contribution": physical,
+                "essential_services_contribution": essential,
+            })
     outputs = {
         "digital_accounting.csv": digital_results(),
-        "growth_paths.csv": growth_paths(),
+        "growth_paths.csv": annual_paths,
+        "digital_level_max_annual_output.csv": digital_level_output,
         "digital_weight_threshold.csv": digital_weight_threshold(),
     }
     trials, summary, contrasts = workflow_results()
